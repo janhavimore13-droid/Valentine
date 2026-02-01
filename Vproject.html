@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Important Question 💗</title>
+
+  <!-- Cute font -->
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      text-align: center;
+      background-color: #ffd6e8;
+      font-family: "Comic Neue", cursive;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 80px;
+      font-size: 36px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 14px 32px;
+      margin: 10px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #yesBtn {
+      background-color: #ff6fae;
+      color: white;
+      box-shadow: 0 5px 0 #d94c87;
+    }
+
+    #noBtn {
+      background-color: #9b5de5;
+      color: white;
+      position: absolute;
+    }
+
+    /* Sticker image */
+    #sticker {
+      margin-top: 50px;
+      width: 200px;
+    }
+
+    /* Gifs */
+    .gif {
+      position: absolute;
+      width: 120px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Will you be my Valentine? 💕</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <!-- Sticker below -->
+  <img id="sticker" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdW56djIwYzZvdjZ4a3dyMzJicW9ybm02YTB3bjM2YjdjaHI3c3AzZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ffzhLUixCtlsc/giphy.gif">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    // NO button runs away
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // YES button madness
+    yesBtn.addEventListener("click", () => {
+      confetti({
+        particleCount: 400,
+        spread: 180,
+        origin: { y: 0.5 }
+      });
+
+      for (let i = 0; i < 10; i++) {
+        const gif = document.createElement("img");
+        gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDR3M3V2MGl2bG4xM2o5dXpxYzF2Y3Z3Z2c4aGg3cTdzc2t6NnF5YSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MDJ9IbxxvDUQM/giphy.gif";
+        gif.className = "gif";
+
+        gif.style.left = Math.random() * window.innerWidth + "px";
+        gif.style.top = Math.random() * window.innerHeight + "px";
+
+        document.body.appendChild(gif);
+      }
+
+      yesBtn.textContent = "MUWEHEHEHE💗";
+    });
+  </script>
+
+</body>
+</html>
